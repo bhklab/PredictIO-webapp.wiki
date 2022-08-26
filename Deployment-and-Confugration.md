@@ -241,14 +241,14 @@ Create supervisor configuration file for supervisor. Those directory for that is
 
 Add following to the configuration file (predictio.conf):
 
-`    [program:rq-worker]
+    [program:rq-worker]
     directory=/home/ubuntu/PredictIO-webapp/
     command=/home/ubuntu/.pyenv/versions/3.8.0/bin/python worker.py
     stderr_logfile=/var/log/Predictio-worker.log
     stdout_logfile=/var/log/Predictio-worker.log
     autostart=true
     autorestart=true
-`
+
 
 Load configuration file for your RQ worker into supervisor
 
