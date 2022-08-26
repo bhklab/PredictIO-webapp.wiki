@@ -97,7 +97,7 @@ Disable the default website
 
 Create predictio.nginx file under /etc/nginx/sites-available directory, and add the following:
 
-`     
+     
     server {
         client_max_body_size 20M;
         listen 80;
@@ -119,7 +119,7 @@ Create predictio.nginx file under /etc/nginx/sites-available directory, and add 
         	proxy_pass http://localhost:5000;
         }
     }
-`
+
 
 Reload nginx so the changes take effect
 
