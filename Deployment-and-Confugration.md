@@ -49,9 +49,9 @@ Get keys for the repository
 
 Add repository
 
-`sudo add-apt-repository --enable-source --yes "ppa:marutter/rrutter4.0"`
-`sudo add-apt-repository --enable-source --yes "ppa:c2d4u.team/c2d4u4.0+"`
-`sudo apt update`
+`sudo add-apt-repository --enable-source --yes "ppa:marutter/rrutter4.0"
+sudo add-apt-repository --enable-source --yes "ppa:c2d4u.team/c2d4u4.0+"
+sudo apt update`
 
 Install R
 
@@ -80,8 +80,8 @@ Also make `r-scripts/data/tmp` dir to temporarily store user uploaded files for 
 
 ## Create front-end build
 
-`cd client`
-`sudo npm run build`
+`cd client
+sudo npm run build`
 
 Set up Nginx and Gunicorn to run the app (Reference: [https://blog.miguelgrinberg.com/post/how-to-deploy-a-react--flask-project](https://blog.miguelgrinberg.com/post/how-to-deploy-a-react--flask-project))
 
@@ -97,27 +97,27 @@ Disable the default website
 
 Create predictio.nginx file under /etc/nginx/sites-available directory, and add the following:
 
-`    server {`
-        `client_max_body_size 20M;`
-        `listen 80;`
-        `root /home/ubuntu/PredictIO/client/build; # Sets the root directory to React's build file.`
-        `index index.html; # The index file in the build directory.`
+`    server {
+        client_max_body_size 20M;
+        listen 80;
+        root /home/ubuntu/PredictIO/client/build; # Sets the root directory to React's build file.
+        index index.html; # The index file in the build directory.
 
-        `location / {`
-            `try_files $uri $uri/ =404;`
-            `add_header Cache-Control "no-cache"; # caching directives`
-        `}`
+        location / {
+            try_files $uri $uri/ =404;
+            add_header Cache-Control "no-cache"; # caching directives
+        }
 
-        `location /static {`
-            `expires 1y;`
-            `add_header Cache-Control "public"; # caching directives`
-        `}`
+        location /static {
+            expires 1y;
+            add_header Cache-Control "public"; # caching directives
+        }
 
-        `location /api { # reverse proxy for the API service - all the URLs that begin with /api follows this proxy `
-        	`include proxy_params;`
-        	`proxy_pass http://localhost:5000;`
-        `}`
-    `}`
+        location /api { # reverse proxy for the API service - all the URLs that begin with /api follows this proxy 
+        	include proxy_params;
+        	proxy_pass http://localhost:5000;
+        }
+    }`
 
 Reload nginx so the changes take effect
 
@@ -129,21 +129,22 @@ Install and configure Gunicorn to run the Flask API
 
 Add iodb.service file to /etc/systemd/system directory with the following content:
 
-`    [Unit]`
-    `Description=PredictIO Flask API`
-    `After=network.target`
+`   [Unit]
+    Description=PredictIO Flask API
+    After=network.target
 
-    `[Service]`
-    `User=ubuntu`
-    `WorkingDirectory=/home/ubuntu/PredictIO # root of the web app`
-    `ExecStart=/home/ubuntu/.pyenv/shims/gunicorn -b 127.0.0.1:5000 app:app `
-        `/home/ubuntu/.pyenv/shims/gunicorn is the path to Gunicorn.`
-        `127.0.0.1:5000 localhost IP and port to start the API service.`
-        `app:app points to the "app" variable in app.py `
-    `Restart=always`
+    [Service]
+    User=ubuntu
+    WorkingDirectory=/home/ubuntu/PredictIO # root of the web app
+    ExecStart=/home/ubuntu/.pyenv/shims/gunicorn -b 127.0.0.1:5000 app:app 
+        /home/ubuntu/.pyenv/shims/gunicorn is the path to Gunicorn.
+        127.0.0.1:5000 localhost IP and port to start the API service.
+        app:app points to the "app" variable in app.py `
+    Restart=always
 
-    `[Install]`
-    `WantedBy=multi-user.target`
+    [Install]
+    WantedBy=multi-user.target
+`
 
 Reload systemd to reflect that change.
 
@@ -180,42 +181,44 @@ Disallow http connection to the server
 
 Change the nginx config as follows (Reference: [https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https](https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https)):
     
-`    server {`
-        `server_name predictio.ca www.predictio.ca; # Domain name set as server name`
-        `client_max_body_size 20M;`
-        `listen 443 ssl; # Port changed to 443`
-        `root /home/ubuntu/PredictIO/client/build; # Sets the root directory to React's build file.`
-        `index index.html; # The index file in the build directory.`
+`    server {
+        server_name predictio.ca www.predictio.ca; # Domain name set as server name
+        client_max_body_size 20M;
+        listen 443 ssl; # Port changed to 443
+        root /home/ubuntu/PredictIO/client/build; # Sets the root directory to React's build file.
+        index index.html; # The index file in the build directory.
         
-        `# Location of the certificate files.`
-        `ssl_certificate /home/ubuntu/certs/fullchain.pem;`
-        `ssl_certificate_key /home/ubuntu/certs/privkey.pem;`
+        # Location of the certificate files.
+        ssl_certificate /home/ubuntu/certs/fullchain.pem;
+        ssl_certificate_key /home/ubuntu/certs/privkey.pem;
 
-        `location / {`
-            `try_files $uri /index.html;`
-        `add_header Cache-Control "no-cache"; # caching directives`
-        `}`
+        location / {
+            try_files $uri /index.html;
+            add_header Cache-Control "no-cache"; # caching directives
+        }
 
-        `location /static {`
-            `expires 1y;`
-        `add_header Cache-Control "public"; # caching directives`
-        `}`
+        location /static {
+            expires 1y;
+            add_header Cache-Control "public"; # caching directives
+        }
 
-        `location /api { # reverse proxy for the API service - all the URLs that begin with /api follows this proxy `
-            `include proxy_params;`
-            `proxy_pass http://localhost:5000;`
-        `}`
-    `}`
+        location /api { # reverse proxy for the API service - all the URLs that begin with /api follows this proxy 
+            include proxy_params;
+            proxy_pass http://localhost:5000;
+        }
+    }
+`
 
 Add another server block to redirect http connections to https
 
-`    server {`
-        `listen 80;`
-        `server_name predictio.ca www.predictio.ca;`
-        `location / {`
-            `return 301 https://$host$request_uri;`
-        `}`
-    `}`
+`    server {
+        listen 80;
+        server_name predictio.ca www.predictio.ca;
+        location / {
+            return 301 https://$host$request_uri;
+        }
+    }
+`
 
 ## Install Redis to run task queue
 
@@ -236,13 +239,14 @@ Create supervisor configuration file for supervisor. Those directory for that is
 
 Add following to the configuration file (predictio.conf):
 
-`    [program:rq-worker]`
-    `directory=/home/ubuntu/PredictIO-webapp/`
-    `command=/home/ubuntu/.pyenv/versions/3.8.0/bin/python worker.py`
-    `stderr_logfile=/var/log/Predictio-worker.log`
-    `stdout_logfile=/var/log/Predictio-worker.log`
-    `autostart=true`
-    `autorestart=true`
+`    [program:rq-worker]
+    directory=/home/ubuntu/PredictIO-webapp/
+    command=/home/ubuntu/.pyenv/versions/3.8.0/bin/python worker.py
+    stderr_logfile=/var/log/Predictio-worker.log
+    stdout_logfile=/var/log/Predictio-worker.log
+    autostart=true
+    autorestart=true
+`
 
 Load configuration file for your RQ worker into supervisor
 
