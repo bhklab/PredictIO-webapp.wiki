@@ -1,21 +1,22 @@
 # Deploy the application on Compute Canada VM with nginx, gunicorn and redis
 
 ## Install tools used for the setup. 
-    Update apt-get
+    
+Update apt-get
 
     `sudo apt-get update` 
 
-    Upgrade all upgradable packages
+Upgrade all upgradable packages
 
     `sudo apt upgrade`
 
-    Install build dependencies for python pakcages
+Install build dependencies for python pakcages
 
-    `sudo apt-get install -y make build-essential libssl-dev zlib1g-dev \`
-    `libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev \`
-    `libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python-openssl `
+    `sudo apt-get install -y make build-essential libssl-dev zlib1g-dev \
+    libbz2-dev libreadline-dev libsqlite3-dev wget curl llvm libncurses5-dev \
+    libncursesw5-dev xz-utils tk-dev libffi-dev liblzma-dev python-openssl `
 
-    Install build dependencies for R pakcages
+Install build dependencies for R pakcages
 
     `sudo apt-get install -y libcurl4-openssl-dev libxml2-dev`
 
@@ -28,9 +29,9 @@ Install pyenv
 
 Add the following to .bashrc after installing pyenv:
 
-`    export PATH="$HOME/.pyenv/bin:$PATH"`
-    `eval "$(pyenv init -)"`
-    `eval "$(pyenv virtualenv-init -)`
+`   export PATH="$HOME/.pyenv/bin:$PATH"
+    eval "$(pyenv init -)"
+    eval "$(pyenv virtualenv-init -)`
 
 Install Python version 3.8.0
 
