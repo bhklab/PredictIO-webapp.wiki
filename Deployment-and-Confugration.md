@@ -97,7 +97,8 @@ Disable the default website
 
 Create predictio.nginx file under /etc/nginx/sites-available directory, and add the following:
 
-`    server {
+`     
+    server {
         client_max_body_size 20M;
         listen 80;
         root /home/ubuntu/PredictIO/client/build; # Sets the root directory to React's build file.
@@ -117,7 +118,8 @@ Create predictio.nginx file under /etc/nginx/sites-available directory, and add 
         	include proxy_params;
         	proxy_pass http://localhost:5000;
         }
-    }`
+    }
+`
 
 Reload nginx so the changes take effect
 
