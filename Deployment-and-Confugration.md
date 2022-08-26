@@ -183,7 +183,7 @@ Disallow http connection to the server
 
 Change the nginx config as follows (Reference: [https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https](https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https)):
     
-`    server {
+     server {
         server_name predictio.ca www.predictio.ca; # Domain name set as server name
         client_max_body_size 20M;
         listen 443 ssl; # Port changed to 443
@@ -209,7 +209,7 @@ Change the nginx config as follows (Reference: [https://blog.miguelgrinberg.com/
             proxy_pass http://localhost:5000;
         }
     }
-`
+
 
 Add another server block to redirect http connections to https
 
