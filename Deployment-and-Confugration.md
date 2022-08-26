@@ -213,14 +213,14 @@ Change the nginx config as follows (Reference: [https://blog.miguelgrinberg.com/
 
 Add another server block to redirect http connections to https
 
-`    server {
+    server {
         listen 80;
         server_name predictio.ca www.predictio.ca;
         location / {
             return 301 https://$host$request_uri;
         }
     }
-`
+
 
 ## Install Redis to run task queue
 
