@@ -49,9 +49,9 @@ Get keys for the repository
 
 Add repository
 
-`sudo add-apt-repository --enable-source --yes "ppa:marutter/rrutter4.0"
-sudo add-apt-repository --enable-source --yes "ppa:c2d4u.team/c2d4u4.0+"
-sudo apt update`
+`sudo add-apt-repository --enable-source --yes "ppa:marutter/rrutter4.0"`\
+`sudo add-apt-repository --enable-source --yes "ppa:c2d4u.team/c2d4u4.0+"`\
+`sudo apt update`
 
 Install R
 
