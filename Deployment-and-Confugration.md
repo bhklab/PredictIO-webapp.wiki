@@ -57,6 +57,8 @@ Install R
 
 `sudo apt install -y r-base r-base-core`
 
+## If you want to install a specific version of R: [Install R from source](https://docs.posit.co/resources/install-r-source/)
+
 ## If not already installed, install git to clone the app repository
 
 `sudo apt install git`
